@@ -159,6 +159,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({ onSelectItem, onSele
           return (
             <motion.div
               key={cat.id}
+              onClick={() => handleToggleCategory(cat.id)}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-30px" }}

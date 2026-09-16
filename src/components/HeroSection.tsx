@@ -1,8 +1,26 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Globe, ArrowRight, Apple, Package, Recycle, Cpu, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { WasteCategory } from '../data/wasteData';
 
-export const HeroSection: React.FC = () => {
+interface HeroSectionProps {
+  onNavigateToExplore?: (category?: WasteCategory) => void;
+}
+
+export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateToExplore }) => {
+  const handleCardClick = () => {
+    if (onNavigateToExplore) {
+      onNavigateToExplore();
+    }
+  };
+
+  const handleStreamClick = (e: React.MouseEvent, category: WasteCategory) => {
+    e.stopPropagation();
+    if (onNavigateToExplore) {
+      onNavigateToExplore(category);
+    }
+  };
+
   return (
     <section className="py-12 lg:py-16 bg-gradient-to-b from-[#081b0d] via-[#0c2a14] to-[#06150a] border-b border-emerald-900/40 relative overflow-hidden">
       
@@ -105,9 +123,10 @@ export const HeroSection: React.FC = () => {
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
             <motion.div
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="bg-[#0b2413]/90 backdrop-blur-xl border border-emerald-800/60 rounded-3xl p-6 sm:p-7 shadow-[0_0_35px_rgba(74,222,128,0.15)] max-w-md w-full relative overflow-hidden"
+              onClick={handleCardClick}
+              whileHover={{ y: -4, scale: 1.015, borderColor: 'rgba(52, 211, 153, 0.7)' }}
+              whileTap={{ scale: 0.99 }}
+              className="bg-[#0b2413]/90 backdrop-blur-xl border border-emerald-800/60 rounded-3xl p-6 sm:p-7 shadow-[0_0_35px_rgba(74,222,128,0.15)] hover:shadow-[0_0_40px_rgba(74,222,128,0.25)] transition-all max-w-md w-full relative overflow-hidden cursor-pointer group"
             >
               
               {/* Subtle accent glow */}
@@ -115,80 +134,122 @@ export const HeroSection: React.FC = () => {
 
               <div className="flex items-center justify-between border-b border-emerald-900/60 pb-4 mb-5">
                 <div>
-                  <h3 className="text-sm font-bold text-white">Segregation Categories</h3>
+                  <h3 className="text-sm font-bold text-white group-hover:text-emerald-300 transition-colors flex items-center gap-1.5">
+                    Segregation Categories
+                  </h3>
                   <p className="text-[11px] text-slate-400">Official Municipal Waste Streams</p>
                 </div>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-900/80 text-emerald-300 border border-emerald-700/50 uppercase tracking-wider">
-                  5 Streams
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-900/80 text-emerald-300 border border-emerald-700/50 uppercase tracking-wider">
+                    5 Streams
+                  </span>
+                  <span className="text-xs font-bold text-emerald-400 group-hover:translate-x-1 transition-transform flex items-center gap-0.5">
+                    Explore <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
               </div>
 
               {/* 5 Streams Preview Stack */}
               <div className="space-y-3">
                 
-                <motion.div whileHover={{ x: 4 }} className="flex items-center justify-between p-3 rounded-xl bg-emerald-950/70 border border-emerald-700/60 transition-colors">
+                <motion.div
+                  whileHover={{ x: 4, backgroundColor: 'rgba(6, 40, 18, 0.9)' }}
+                  onClick={(e) => handleStreamClick(e, 'Wet')}
+                  className="flex items-center justify-between p-3 rounded-xl bg-emerald-950/70 border border-emerald-700/60 hover:border-emerald-400/80 transition-colors cursor-pointer group/stream"
+                >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shadow-xs">
                       <Apple className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-white">Wet Waste</h4>
+                      <h4 className="text-xs font-bold text-white group-hover/stream:text-emerald-300 transition-colors">Wet Waste</h4>
                       <p className="text-[10px] text-slate-300">Organic & Kitchen Scraps</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-900 text-emerald-200 border border-emerald-700/60">Green Bin</span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-900 text-emerald-200 border border-emerald-700/60">Green Bin</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-emerald-400 opacity-0 group-hover/stream:opacity-100 group-hover/stream:translate-x-0.5 transition-all" />
+                  </div>
                 </motion.div>
 
-                <motion.div whileHover={{ x: 4 }} className="flex items-center justify-between p-3 rounded-xl bg-blue-950/70 border border-blue-700/60 transition-colors">
+                <motion.div
+                  whileHover={{ x: 4, backgroundColor: 'rgba(10, 30, 60, 0.9)' }}
+                  onClick={(e) => handleStreamClick(e, 'Dry')}
+                  className="flex items-center justify-between p-3 rounded-xl bg-blue-950/70 border border-blue-700/60 hover:border-blue-400/80 transition-colors cursor-pointer group/stream"
+                >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-xs">
                       <Package className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-white">Dry Waste</h4>
+                      <h4 className="text-xs font-bold text-white group-hover/stream:text-blue-300 transition-colors">Dry Waste</h4>
                       <p className="text-[10px] text-slate-300">Paper & Packaging</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-900 text-blue-200 border border-blue-700/60">Blue Bin</span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-900 text-blue-200 border border-blue-700/60">Blue Bin</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-blue-400 opacity-0 group-hover/stream:opacity-100 group-hover/stream:translate-x-0.5 transition-all" />
+                  </div>
                 </motion.div>
 
-                <motion.div whileHover={{ x: 4 }} className="flex items-center justify-between p-3 rounded-xl bg-teal-950/70 border border-teal-700/60 transition-colors">
+                <motion.div
+                  whileHover={{ x: 4, backgroundColor: 'rgba(6, 45, 45, 0.9)' }}
+                  onClick={(e) => handleStreamClick(e, 'Recyclable')}
+                  className="flex items-center justify-between p-3 rounded-xl bg-teal-950/70 border border-teal-700/60 hover:border-teal-400/80 transition-colors cursor-pointer group/stream"
+                >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shadow-xs">
                       <Recycle className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-white">Recyclables</h4>
+                      <h4 className="text-xs font-bold text-white group-hover/stream:text-teal-300 transition-colors">Recyclables</h4>
                       <p className="text-[10px] text-slate-300">Clean Plastic & Metals</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-900 text-teal-200 border border-teal-700/60">Yellow Bin</span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-900 text-teal-200 border border-teal-700/60">Yellow Bin</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-teal-400 opacity-0 group-hover/stream:opacity-100 group-hover/stream:translate-x-0.5 transition-all" />
+                  </div>
                 </motion.div>
 
-                <motion.div whileHover={{ x: 4 }} className="flex items-center justify-between p-3 rounded-xl bg-amber-950/70 border border-amber-700/60 transition-colors">
+                <motion.div
+                  whileHover={{ x: 4, backgroundColor: 'rgba(45, 30, 10, 0.9)' }}
+                  onClick={(e) => handleStreamClick(e, 'E-Waste')}
+                  className="flex items-center justify-between p-3 rounded-xl bg-amber-950/70 border border-amber-700/60 hover:border-amber-400/80 transition-colors cursor-pointer group/stream"
+                >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center shadow-xs">
                       <Cpu className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-white">E-Waste</h4>
+                      <h4 className="text-xs font-bold text-white group-hover/stream:text-amber-300 transition-colors">E-Waste</h4>
                       <p className="text-[10px] text-slate-300">Electronics & Cables</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-900 text-amber-200 border border-amber-700/60">Orange Bin</span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-900 text-amber-200 border border-amber-700/60">Orange Bin</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-amber-400 opacity-0 group-hover/stream:opacity-100 group-hover/stream:translate-x-0.5 transition-all" />
+                  </div>
                 </motion.div>
 
-                <motion.div whileHover={{ x: 4 }} className="flex items-center justify-between p-3 rounded-xl bg-rose-950/70 border border-rose-700/60 transition-colors">
+                <motion.div
+                  whileHover={{ x: 4, backgroundColor: 'rgba(45, 10, 20, 0.9)' }}
+                  onClick={(e) => handleStreamClick(e, 'Hazardous')}
+                  className="flex items-center justify-between p-3 rounded-xl bg-rose-950/70 border border-rose-700/60 hover:border-rose-400/80 transition-colors cursor-pointer group/stream"
+                >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center shadow-xs">
                       <AlertTriangle className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold text-white">Hazardous</h4>
+                      <h4 className="text-xs font-bold text-white group-hover/stream:text-rose-300 transition-colors">Hazardous</h4>
                       <p className="text-[10px] text-slate-300">Batteries & Chemicals</p>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-900 text-rose-200 border border-rose-700/60">Red Bin</span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-900 text-rose-200 border border-rose-700/60">Red Bin</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-rose-400 opacity-0 group-hover/stream:opacity-100 group-hover/stream:translate-x-0.5 transition-all" />
+                  </div>
                 </motion.div>
 
               </div>
@@ -200,3 +261,4 @@ export const HeroSection: React.FC = () => {
     </section>
   );
 };
+

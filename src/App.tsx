@@ -104,8 +104,11 @@ export default function App() {
     setRecentItems([]);
   };
 
-  const scrollToSearch = () => {
-    const el = document.getElementById('search');
+  const handleNavigateToExplore = (category?: CategoryFilterType) => {
+    if (category) {
+      handleSelectCategory(category);
+    }
+    const el = document.getElementById('categories');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -125,7 +128,7 @@ export default function App() {
       {/* Main Content Area */}
       <main className="flex-1 relative z-10">
         {/* 2. Hero Section */}
-        <HeroSection />
+        <HeroSection onNavigateToExplore={handleNavigateToExplore} />
 
         {/* 3. Search Area & Waste Checker Card */}
         <div id="search">
@@ -169,14 +172,14 @@ export default function App() {
 
         {/* 7. SDG 11 Section: "Small actions. Smarter cities." */}
         <div id="sdg11">
-          <SdgImpactSection />
+          <SdgImpactSection onNavigateToExplore={handleNavigateToExplore} />
         </div>
 
         {/* 8. Why Segregate? */}
-        <WhySegregate />
+        <WhySegregate onNavigateToExplore={handleNavigateToExplore} />
 
         {/* 9. Interactive Games Section */}
-        <LearnByPlaying onExploreGuide={scrollToSearch} />
+        <LearnByPlaying onExploreGuide={handleNavigateToExplore} />
 
         {/* 10. Daily Eco Challenge */}
         <DailyChallenge onSelectItem={handleSelectItem} />

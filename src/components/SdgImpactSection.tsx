@@ -1,7 +1,12 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Home, Recycle, Sparkles, Building2, ArrowRight, ArrowDown, Globe, CheckCircle2 } from 'lucide-react';
 
-export const SdgImpactSection: React.FC = () => {
+interface SdgImpactSectionProps {
+  onNavigateToExplore?: () => void;
+}
+
+export const SdgImpactSection: React.FC<SdgImpactSectionProps> = ({ onNavigateToExplore }) => {
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 relative z-10">
       <div className="bg-[#0b2413]/90 backdrop-blur-xl border border-emerald-800/60 rounded-3xl p-8 sm:p-10 shadow-lg relative overflow-hidden">
@@ -48,13 +53,22 @@ export const SdgImpactSection: React.FC = () => {
             </div>
 
             {/* Step 2: CORRECT SEGREGATION */}
-            <div className="bg-[#0b2413] border border-emerald-800/60 rounded-2xl p-4 text-center shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-teal-950 text-teal-300 flex items-center justify-center mx-auto mb-2.5 border border-teal-700/60">
+            <motion.div
+              whileHover={{ y: -4, scale: 1.03 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => onNavigateToExplore?.()}
+              className="bg-[#0b2413] border border-teal-600/80 hover:border-teal-400 rounded-2xl p-4 text-center shadow-sm cursor-pointer transition-all group relative overflow-hidden"
+            >
+              <div className="w-10 h-10 rounded-xl bg-teal-950 text-teal-300 flex items-center justify-center mx-auto mb-2.5 border border-teal-700/60 group-hover:scale-110 transition-transform">
                 <Recycle className="w-5 h-5 text-teal-400" />
               </div>
-              <span className="text-xs font-bold text-white tracking-wider block">CORRECT SEGREGATION</span>
-              <span className="text-[11px] text-slate-300 block mt-0.5">Smart Sorting</span>
-            </div>
+              <span className="text-xs font-bold text-white tracking-wider block group-hover:text-teal-300 transition-colors">
+                CORRECT SEGREGATION
+              </span>
+              <span className="text-[11px] text-teal-400 font-semibold inline-flex items-center gap-1 mt-0.5 group-hover:translate-x-0.5 transition-transform">
+                Explore Waste <ArrowRight className="w-3 h-3" />
+              </span>
+            </motion.div>
 
             {/* Arrow 2 */}
             <div className="hidden md:flex justify-center text-emerald-500/70">
