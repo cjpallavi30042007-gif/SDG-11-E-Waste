@@ -27,6 +27,22 @@ export const Footer: React.FC = () => {
             <p className="text-xs text-slate-400 leading-relaxed">
               Know your waste. Sort it right. Empowering citizens with accessible waste segregation guides for sustainable urban development.
             </p>
+            <div className="pt-2">
+              <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-wider block mb-1.5">
+                Project Team
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                {['Pallavi CJ', 'Sanjay S', 'Salma H H'].map((member) => (
+                  <motion.span
+                    key={member}
+                    whileHover={{ y: -2, scale: 1.03 }}
+                    className="px-2.5 py-1 rounded-lg bg-[#0b2413] border border-emerald-800/70 text-emerald-200 text-xs font-semibold shadow-xs"
+                  >
+                    {member}
+                  </motion.span>
+                ))}
+              </div>
+            </div>
           </div>
 
           {/* Quick Navigation Links */}
@@ -77,7 +93,10 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Metadata & Back to Top Badge */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-medium">
-          <p>© {new Date().getFullYear()} EcoSort Civic Tech Prototype. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} EcoSort Civic Tech Prototype · Built by{' '}
+            <span className="text-emerald-300 font-semibold">Pallavi CJ, Sanjay S &amp; Salma H H</span>.
+          </p>
           
           <div className="flex items-center gap-3">
             <span className="px-3 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-semibold text-[11px] inline-flex items-center gap-1">

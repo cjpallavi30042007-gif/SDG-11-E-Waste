@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Apple, Package, Recycle, Cpu, AlertTriangle, Check, X, Search, Info, MapPin, Sparkles, HelpCircle, ArrowRight } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Apple, Package, Recycle, Cpu, AlertTriangle, Check, X, Search, Info, MapPin, Sparkles, HelpCircle, ArrowRight, ChevronDown } from 'lucide-react';
 import { WasteItem, WasteCategory } from '../data/wasteData';
 
 interface ResultAreaProps {
@@ -80,11 +81,20 @@ export const ResultArea: React.FC<ResultAreaProps> = ({
   if (!searchTerm.trim() && !selectedItem) {
     return (
       <section className="max-w-2xl mx-auto px-4 mb-14 relative z-10">
-        <div className="bg-[#0b2413]/90 backdrop-blur-xl border border-emerald-800/60 rounded-2xl p-8 sm:p-10 shadow-lg text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="bg-[#0b2413]/95 border border-emerald-800/60 rounded-2xl p-8 sm:p-10 shadow-lg text-center"
+        >
           <div className="space-y-3 py-6">
-            <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-950/80 text-emerald-400 mb-2 border border-emerald-800/80">
+            <motion.div
+              animate={{ scale: [1, 1.07, 1], rotate: [0, 4, -4, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-emerald-950/80 text-emerald-400 mb-2 border border-emerald-800/80"
+            >
               <Search className="w-7 h-7 stroke-[1.5]" />
-            </div>
+            </motion.div>
             <h3 className="text-lg sm:text-xl font-semibold text-white">
               Search for a waste item to see its disposal guide.
             </h3>
@@ -92,7 +102,7 @@ export const ResultArea: React.FC<ResultAreaProps> = ({
               Select a popular item or type an item like &ldquo;plastic bottle&rdquo;, &ldquo;battery&rdquo; or &ldquo;banana peel&rdquo;.
             </p>
           </div>
-        </div>
+        </motion.div>
       </section>
     );
   }
@@ -214,10 +224,15 @@ export const ResultArea: React.FC<ResultAreaProps> = ({
   return (
     <section className="max-w-3xl mx-auto px-4 mb-14 relative z-10">
       {/* Main Result Card */}
-      <div 
-        key={itemToDisplay.id}
-        className={`bg-[#0b2413]/90 backdrop-blur-xl border ${theme.cardBorder} rounded-3xl p-6 sm:p-8 shadow-[0_0_35px_rgba(16,185,129,0.15)] transition-all duration-300 ease-in-out transform animate-in fade-in slide-in-from-bottom-2 relative overflow-hidden`}
-      >
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={itemToDisplay.id}
+          initial={{ opacity: 0, y: 18, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -12, scale: 0.985 }}
+          transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+          className={`bg-[#0b2413]/95 border ${theme.cardBorder} rounded-3xl p-6 sm:p-8 shadow-[0_0_35px_rgba(16,185,129,0.15)] relative overflow-hidden`}
+        >
         
         {/* Category & Subcategory Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -243,9 +258,15 @@ export const ResultArea: React.FC<ResultAreaProps> = ({
 
         {/* Item Name & Icon */}
         <div className="flex items-center gap-4 mb-4">
-          <div className={`w-14 h-14 rounded-2xl ${theme.heroBg} flex items-center justify-center text-3xl border border-emerald-800/60 shadow-md`}>
+          <motion.div
+            initial={{ scale: 0.6, rotate: -12 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+            whileHover={{ scale: 1.1, rotate: 6 }}
+            className={`w-14 h-14 rounded-2xl ${theme.heroBg} flex items-center justify-center text-3xl border border-emerald-800/60 shadow-md`}
+          >
             {itemToDisplay.icon}
-          </div>
+          </motion.div>
           <div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               {itemToDisplay.name}
@@ -266,20 +287,33 @@ export const ResultArea: React.FC<ResultAreaProps> = ({
           <div className="mb-6 bg-emerald-950/70 border border-emerald-700/80 rounded-2xl overflow-hidden transition-all">
             <button
               onClick={() => setIsWhyOpen(!isWhyOpen)}
-              className="w-full p-4 flex items-center justify-between text-left font-bold text-xs uppercase tracking-wider text-emerald-200 hover:bg-emerald-900/50 transition-colors"
+              className="w-full p-4 flex items-center justify-between text-left font-bold text-xs uppercase tracking-wider text-emerald-200 hover:bg-emerald-900/50 transition-colors cursor-pointer"
             >
               <span className="flex items-center gap-2">
                 <HelpCircle className="w-4 h-4 text-emerald-400" /> Why this category?
               </span>
-              <span className="text-emerald-400 text-xs font-semibold underline">
-                {isWhyOpen ? 'Hide' : 'Explain'}
+              <span className="text-emerald-400 text-xs font-semibold inline-flex items-center gap-1">
+                <span>{isWhyOpen ? 'Hide' : 'Explain'}</span>
+                <motion.span animate={{ rotate: isWhyOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
+                  <ChevronDown className="w-4 h-4" />
+                </motion.span>
               </span>
             </button>
-            {isWhyOpen && (
-              <div className="px-4 pb-4 text-xs sm:text-sm text-slate-200 leading-relaxed border-t border-emerald-800/60 pt-3 bg-[#07190c]/80">
-                {itemToDisplay.whyCategory}
-              </div>
-            )}
+            <AnimatePresence initial={false}>
+              {isWhyOpen && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="px-4 pb-4 text-xs sm:text-sm text-slate-200 leading-relaxed border-t border-emerald-800/60 pt-3 bg-[#07190c]/80">
+                    {itemToDisplay.whyCategory}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         )}
 
@@ -290,15 +324,19 @@ export const ResultArea: React.FC<ResultAreaProps> = ({
           </h4>
           <div className="space-y-2.5">
             {itemToDisplay.instructions.map((step, idx) => (
-              <div
+              <motion.div
                 key={idx}
-                className="flex items-start gap-3 p-3.5 rounded-xl bg-[#07190c] border border-emerald-800/50 text-slate-200 text-sm leading-relaxed"
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.08 + idx * 0.06, duration: 0.25 }}
+                whileHover={{ x: 4 }}
+                className="flex items-start gap-3 p-3.5 rounded-xl bg-[#07190c] border border-emerald-800/50 text-slate-200 text-sm leading-relaxed transition-colors hover:border-emerald-700/80"
               >
                 <span className={`flex-shrink-0 w-6 h-6 rounded-full ${theme.stepNumberBg} font-bold text-xs flex items-center justify-center`}>
                   {idx + 1}
                 </span>
                 <span className="pt-0.5">{step}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -306,7 +344,10 @@ export const ResultArea: React.FC<ResultAreaProps> = ({
         {/* WHAT TO DO & AVOID Guidance Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
           {/* WHAT TO DO */}
-          <div className="bg-emerald-950/70 border border-emerald-700/70 rounded-2xl p-4">
+          <motion.div
+            whileHover={{ y: -2 }}
+            className="bg-emerald-950/70 border border-emerald-700/70 rounded-2xl p-4 transition-colors"
+          >
             <h5 className="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-3 flex items-center gap-1.5">
               <Check className="w-4 h-4 text-emerald-400 stroke-[2.5]" />
               WHAT TO DO
@@ -319,10 +360,13 @@ export const ResultArea: React.FC<ResultAreaProps> = ({
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
 
           {/* AVOID */}
-          <div className="bg-rose-950/70 border border-rose-800/70 rounded-2xl p-4">
+          <motion.div
+            whileHover={{ y: -2 }}
+            className="bg-rose-950/70 border border-rose-800/70 rounded-2xl p-4 transition-colors"
+          >
             <h5 className="text-xs font-bold text-rose-300 uppercase tracking-wider mb-3 flex items-center gap-1.5">
               <X className="w-4 h-4 text-rose-400 stroke-[2.5]" />
               AVOID
@@ -335,7 +379,7 @@ export const ResultArea: React.FC<ResultAreaProps> = ({
                 </li>
               ))}
             </ul>
-          </div>
+          </motion.div>
         </div>
 
         {/* Local Guidance Disclaimer */}
@@ -344,29 +388,37 @@ export const ResultArea: React.FC<ResultAreaProps> = ({
           <span>Disposal systems can vary by municipality. Follow your local waste collection and authorized disposal guidance.</span>
         </div>
 
-      </div>
+        </motion.div>
+      </AnimatePresence>
 
       {/* Alternative Matches Bar */}
       {searchResults.length > 1 && (
-        <div className="mt-4 bg-[#07190c] border border-emerald-800/60 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+          className="mt-4 bg-[#07190c] border border-emerald-800/60 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
           <span className="text-xs font-semibold text-slate-300">
             Other matching items for &ldquo;{searchTerm}&rdquo;:
           </span>
           <div className="flex flex-wrap gap-2">
             {searchResults.slice(1, 5).map((other) => (
-              <button
+              <motion.button
                 key={other.id}
                 type="button"
+                whileHover={{ y: -2, scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
                 onClick={() => onSelectSuggestion(other)}
-                className="px-3 py-1 bg-emerald-950 hover:bg-emerald-900 text-slate-200 text-xs font-semibold rounded-lg border border-emerald-700/60 transition-all cursor-pointer flex items-center gap-1.5"
+                className="px-3 py-1 bg-emerald-950 hover:bg-emerald-900 text-slate-200 text-xs font-semibold rounded-lg border border-emerald-700/60 transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 <span>{other.icon}</span>
                 <span>{other.name}</span>
                 <span className="text-[10px] text-slate-400">({other.category})</span>
-              </button>
+              </motion.button>
             ))}
           </div>
-        </div>
+        </motion.div>
       )}
     </section>
   );

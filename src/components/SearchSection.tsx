@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, ChevronRight, History } from 'lucide-react';
 import { WasteItem } from '../data/wasteData';
 import { searchWasteItems, CategoryFilterType } from '../utils/searchEngine';
@@ -94,7 +95,15 @@ export const SearchSection: React.FC<SearchSectionProps> = ({
 
   return (
     <section className="max-w-3xl mx-auto px-4 w-full mb-12 relative z-10">
-      <div className="bg-[#0b2413]/90 backdrop-blur-xl border border-emerald-800/60 rounded-3xl p-6 sm:p-8 shadow-[0_0_30px_rgba(16,185,129,0.15)]">
+      <motion.div
+        initial={{ opacity: 0, y: 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="bg-[#0b2413]/95 border border-emerald-800/60 rounded-3xl p-6 sm:p-8 shadow-[0_0_35px_rgba(16,185,129,0.18)] hover:shadow-[0_0_45px_rgba(16,185,129,0.28)] transition-shadow relative overflow-hidden"
+      >
+        {/* Subtle top shimmer accent */}
+        <div className="pointer-events-none absolute top-0 left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-emerald-400/70 to-transparent" />
         
         {/* Card Header */}
         <div className="text-center mb-6">
@@ -110,7 +119,13 @@ export const SearchSection: React.FC<SearchSectionProps> = ({
         <div ref={containerRef} className="relative">
           <div className="relative group">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-emerald-400 group-focus-within:text-lime-300 transition-colors">
-              <Search className="w-5 h-5" />
+              <motion.span
+                animate={!searchTerm ? { scale: [1, 1.15, 1] } : undefined}
+                transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+                className="inline-flex"
+              >
+                <Search className="w-5 h-5" />
+              </motion.span>
             </div>
 
             <input
@@ -139,44 +154,55 @@ export const SearchSection: React.FC<SearchSectionProps> = ({
           </div>
 
           {/* Autocomplete Dropdown */}
-          {isOpen && (
-            <div className="absolute left-0 right-0 top-full mt-2 bg-[#092212] border border-emerald-700/70 rounded-2xl shadow-2xl z-50 overflow-hidden py-1 max-h-72 overflow-y-auto animate-in fade-in duration-100">
-              {suggestions.length > 0 ? (
-                suggestions.map((item, index) => {
-                  const isSelected = index === selectedIndex;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => handleSelectSuggestion(item)}
-                      onMouseEnter={() => setSelectedIndex(index)}
-                      className={`w-full text-left px-4 py-3 flex items-center justify-between transition-colors cursor-pointer ${
-                        isSelected ? 'bg-emerald-900/80 text-white font-semibold' : 'hover:bg-emerald-950/60 text-slate-200'
-                      }`}
-                    >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span className="text-xl flex-shrink-0">{item.icon}</span>
-                        <div className="min-w-0">
-                          <span className="font-semibold text-sm block truncate text-white">{item.name}</span>
-                          <span className="text-xs text-slate-400 block">{item.category} Waste</span>
+          <AnimatePresence>
+            {isOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute left-0 right-0 top-full mt-2 bg-[#092212] border border-emerald-700/70 rounded-2xl shadow-2xl z-50 overflow-hidden py-1 max-h-72 overflow-y-auto"
+              >
+                {suggestions.length > 0 ? (
+                  suggestions.map((item, index) => {
+                    const isSelected = index === selectedIndex;
+                    return (
+                      <motion.button
+                        key={item.id}
+                        type="button"
+                        initial={{ opacity: 0, x: -6 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: index * 0.03, duration: 0.15 }}
+                        onClick={() => handleSelectSuggestion(item)}
+                        onMouseEnter={() => setSelectedIndex(index)}
+                        className={`w-full text-left px-4 py-3 flex items-center justify-between transition-colors cursor-pointer ${
+                          isSelected ? 'bg-emerald-900/80 text-white font-semibold' : 'hover:bg-emerald-950/60 text-slate-200'
+                        }`}
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="text-xl flex-shrink-0">{item.icon}</span>
+                          <div className="min-w-0">
+                            <span className="font-semibold text-sm block truncate text-white">{item.name}</span>
+                            <span className="text-xs text-slate-400 block">{item.category} Waste</span>
+                          </div>
                         </div>
-                      </div>
-                      <div className="flex items-center gap-2 flex-shrink-0 ml-2">
-                        <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${item.badgeBg} ${item.badgeText}`}>
-                          {item.binColor}
-                        </span>
-                        <ChevronRight className="w-4 h-4 text-slate-400" />
-                      </div>
-                    </button>
-                  );
-                })
-              ) : (
-                <div className="px-4 py-4 text-center text-slate-300 text-sm">
-                  No instant matches found. Press Enter to search.
-                </div>
-              )}
-            </div>
-          )}
+                        <div className="flex items-center gap-2 flex-shrink-0 ml-2">
+                          <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${item.badgeBg} ${item.badgeText}`}>
+                            {item.binColor}
+                          </span>
+                          <ChevronRight className="w-4 h-4 text-slate-400" />
+                        </div>
+                      </motion.button>
+                    );
+                  })
+                ) : (
+                  <div className="px-4 py-4 text-center text-slate-300 text-sm">
+                    No instant matches found. Press Enter to search.
+                  </div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         {/* Popular & Recent Search Chips */}
@@ -185,15 +211,17 @@ export const SearchSection: React.FC<SearchSectionProps> = ({
           <div className="flex flex-wrap items-center justify-center gap-2">
             <span className="text-[11px] font-bold text-slate-300 uppercase tracking-wider mr-1">Popular:</span>
             {popularItems.map((item) => (
-              <button
+              <motion.button
                 key={item.label}
                 type="button"
+                whileHover={{ y: -2, scale: 1.04 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => onSelectPopular(item.label)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#092212] hover:bg-[#0f321b] text-slate-200 text-xs sm:text-sm font-medium rounded-xl border border-emerald-700/60 shadow-xs hover:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 transition-all cursor-pointer active:scale-98"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#092212] hover:bg-[#0f321b] text-slate-200 text-xs sm:text-sm font-medium rounded-xl border border-emerald-700/60 shadow-xs hover:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/40 transition-colors cursor-pointer"
               >
                 <span>{item.icon}</span>
                 <span>{item.label}</span>
-              </button>
+              </motion.button>
             ))}
           </div>
 
@@ -208,33 +236,44 @@ export const SearchSection: React.FC<SearchSectionProps> = ({
           </div>
 
           {/* Recently searched items */}
-          {recentItems.length > 0 && (
-            <div className="flex flex-wrap items-center justify-center gap-2 pt-2 border-t border-emerald-900/50">
-              <span className="text-[11px] font-bold text-emerald-300 flex items-center gap-1 uppercase tracking-wider">
-                <History className="w-3 h-3 text-emerald-400" /> Recent:
-              </span>
-              {recentItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onSelectItem(item)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-950/80 hover:bg-emerald-900 text-emerald-200 text-xs font-semibold rounded-lg border border-emerald-700/60 transition-all cursor-pointer active:scale-98"
-                >
-                  <span>{item.icon}</span>
-                  <span>{item.name}</span>
-                </button>
-              ))}
-              <button
-                type="button"
-                onClick={onClearRecent}
-                className="text-[10px] text-slate-400 hover:text-slate-200 underline ml-1 cursor-pointer"
+          <AnimatePresence>
+            {recentItems.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                className="flex flex-wrap items-center justify-center gap-2 pt-2 border-t border-emerald-900/50 overflow-hidden"
               >
-                Clear
-              </button>
-            </div>
-          )}
+                <span className="text-[11px] font-bold text-emerald-300 flex items-center gap-1 uppercase tracking-wider">
+                  <History className="w-3 h-3 text-emerald-400" /> Recent:
+                </span>
+                {recentItems.map((item) => (
+                  <motion.button
+                    key={item.id}
+                    type="button"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    whileHover={{ y: -1, scale: 1.04 }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => onSelectItem(item)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 bg-emerald-950/80 hover:bg-emerald-900 text-emerald-200 text-xs font-semibold rounded-lg border border-emerald-700/60 transition-colors cursor-pointer"
+                  >
+                    <span>{item.icon}</span>
+                    <span>{item.name}</span>
+                  </motion.button>
+                ))}
+                <button
+                  type="button"
+                  onClick={onClearRecent}
+                  className="text-[10px] text-slate-400 hover:text-slate-200 underline ml-1 cursor-pointer"
+                >
+                  Clear
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };

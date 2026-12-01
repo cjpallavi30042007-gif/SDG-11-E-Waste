@@ -22,7 +22,7 @@ export const LearnByPlaying: React.FC<LearnByPlayingProps> = ({ onExploreGuide }
   };
 
   return (
-    <section id="learn-and-play" className="py-16 bg-gradient-to-b from-[#081c0e] via-[#0c2a14] to-[#081c0e] border-y border-emerald-900/50 relative z-10">
+    <section id="learn-and-play" className="py-16 bg-gradient-to-b from-[#081c0e]/75 via-[#0c2a14]/65 to-[#081c0e]/75 border-y border-emerald-900/50 relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
@@ -73,7 +73,7 @@ export const LearnByPlaying: React.FC<LearnByPlayingProps> = ({ onExploreGuide }
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.4, delay: 0.1 }}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="bg-[#0b2413]/90 backdrop-blur-md rounded-2xl border border-emerald-800/60 p-6 shadow-lg hover:shadow-xl hover:border-emerald-500/80 transition-all flex flex-col justify-between group"
+            className="bg-[#0b2413]/95 rounded-2xl border border-emerald-800/60 p-6 shadow-lg hover:shadow-xl hover:border-emerald-500/80 transition-all flex flex-col justify-between group"
           >
             <div>
               <motion.div
@@ -109,7 +109,7 @@ export const LearnByPlaying: React.FC<LearnByPlayingProps> = ({ onExploreGuide }
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.4, delay: 0.2 }}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="bg-[#0b2413]/90 backdrop-blur-md rounded-2xl border border-emerald-800/60 p-6 shadow-lg hover:shadow-xl hover:border-emerald-500/80 transition-all flex flex-col justify-between group"
+            className="bg-[#0b2413]/95 rounded-2xl border border-emerald-800/60 p-6 shadow-lg hover:shadow-xl hover:border-emerald-500/80 transition-all flex flex-col justify-between group"
           >
             <div>
               <motion.div
@@ -145,7 +145,7 @@ export const LearnByPlaying: React.FC<LearnByPlayingProps> = ({ onExploreGuide }
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.4, delay: 0.3 }}
             whileHover={{ y: -6, scale: 1.02 }}
-            className="bg-[#0b2413]/90 backdrop-blur-md rounded-2xl border border-emerald-800/60 p-6 shadow-lg hover:shadow-xl hover:border-emerald-500/80 transition-all flex flex-col justify-between group"
+            className="bg-[#0b2413]/95 rounded-2xl border border-emerald-800/60 p-6 shadow-lg hover:shadow-xl hover:border-emerald-500/80 transition-all flex flex-col justify-between group"
           >
             <div>
               <motion.div

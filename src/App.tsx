@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { MotionConfig, motion, useScroll, useSpring } from 'framer-motion';
+import { AmbientBackground } from './components/AmbientBackground';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { SearchSection } from './components/SearchSection';
@@ -114,13 +116,24 @@ export default function App() {
     }
   };
 
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen flex flex-col bg-[#06150a] text-slate-100 relative overflow-hidden" id="home">
-      {/* Ambient Glowing Green Spotlight matching the uploaded logo image */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-gradient-to-b from-emerald-500/20 via-lime-500/10 to-transparent blur-3xl rounded-full" />
-        <div className="absolute bottom-0 right-[-10%] w-[700px] h-[450px] bg-emerald-600/15 blur-3xl rounded-full" />
-      </div>
+      {/* Top Scroll Progress Bar */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-emerald-400 via-lime-300 to-teal-400 origin-left z-[60] shadow-[0_0_12px_rgba(74,222,128,0.8)] pointer-events-none"
+      />
+
+      {/* Ambient Living Background with Aurora, Orbital Rings, Grid & Particles */}
+      <AmbientBackground />
 
       {/* 1. Navbar */}
       <Navbar />
@@ -193,5 +206,6 @@ export default function App() {
       {/* 12. Footer */}
       <Footer />
     </div>
+    </MotionConfig>
   );
 }

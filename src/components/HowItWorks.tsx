@@ -24,7 +24,19 @@ export const HowItWorks: React.FC = () => {
       {/* 3 Step Cards Grid with Connecting Pipeline */}
       <div className="relative">
         {/* Subtle connecting line for desktop */}
-        <div className="hidden md:block absolute top-1/2 left-[15%] right-[15%] h-0.5 bg-gradient-to-r from-emerald-500/30 via-lime-500/40 to-teal-500/30 -translate-y-8 z-0" />
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0 }}
+          whileInView={{ scaleX: 1, opacity: 1 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="hidden md:block absolute top-1/2 left-[15%] right-[15%] h-0.5 origin-left bg-gradient-to-r from-emerald-500/40 via-lime-400/60 to-teal-500/40 -translate-y-8 z-0 overflow-hidden"
+        >
+          <motion.div
+            animate={{ x: ['-100%', '200%'] }}
+            transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+            className="w-1/3 h-full bg-gradient-to-r from-transparent via-emerald-300 to-transparent"
+          />
+        </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
           
@@ -35,7 +47,7 @@ export const HowItWorks: React.FC = () => {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.4, delay: 0.1 }}
             whileHover={{ y: -6, scale: 1.02, boxShadow: "0 15px 30px -10px rgba(16, 185, 129, 0.2)" }}
-            className="bg-[#0b2413]/90 backdrop-blur-md border border-emerald-800/60 rounded-2xl p-6 shadow-md relative transition-all group"
+            className="bg-[#0b2413]/95 border border-emerald-800/60 rounded-2xl p-6 shadow-md relative transition-all group"
           >
             <span className="text-3xl font-extrabold text-emerald-400/40 block mb-3 font-mono">01</span>
             <motion.div
@@ -57,7 +69,7 @@ export const HowItWorks: React.FC = () => {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.4, delay: 0.2 }}
             whileHover={{ y: -6, scale: 1.02, boxShadow: "0 15px 30px -10px rgba(163, 230, 53, 0.2)" }}
-            className="bg-[#0b2413]/90 backdrop-blur-md border border-emerald-800/60 rounded-2xl p-6 shadow-md relative transition-all group"
+            className="bg-[#0b2413]/95 border border-emerald-800/60 rounded-2xl p-6 shadow-md relative transition-all group"
           >
             <span className="text-3xl font-extrabold text-lime-400/40 block mb-3 font-mono">02</span>
             <motion.div
@@ -79,7 +91,7 @@ export const HowItWorks: React.FC = () => {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.4, delay: 0.3 }}
             whileHover={{ y: -6, scale: 1.02, boxShadow: "0 15px 30px -10px rgba(20, 184, 166, 0.2)" }}
-            className="bg-[#0b2413]/90 backdrop-blur-md border border-emerald-800/60 rounded-2xl p-6 shadow-md relative transition-all group"
+            className="bg-[#0b2413]/95 border border-emerald-800/60 rounded-2xl p-6 shadow-md relative transition-all group"
           >
             <span className="text-3xl font-extrabold text-teal-400/40 block mb-3 font-mono">03</span>
             <motion.div

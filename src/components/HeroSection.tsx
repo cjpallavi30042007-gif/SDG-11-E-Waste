@@ -22,13 +22,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateToExplore })
   };
 
   return (
-    <section className="py-12 lg:py-16 bg-gradient-to-b from-[#081b0d] via-[#0c2a14] to-[#06150a] border-b border-emerald-900/40 relative overflow-hidden">
+    <section className="py-12 lg:py-16 bg-gradient-to-b from-[#081b0d]/80 via-[#0c2a14]/60 to-[#06150a]/75 border-b border-emerald-900/40 relative overflow-hidden">
       
-      {/* Floating background particles */}
+      {/* Floating background particles & subtle animated wave */}
       <div className="absolute inset-0 pointer-events-none z-0">
-        <div className="absolute top-10 left-[10%] w-4 h-4 rounded-full bg-emerald-400/20 blur-xs animate-float-slow" />
-        <div className="absolute top-40 right-[15%] w-6 h-6 rounded-full bg-lime-400/20 blur-xs animate-float-delay" />
-        <div className="absolute bottom-20 left-[20%] w-3 h-3 rounded-full bg-teal-400/20 blur-xs animate-float-slow" />
+        <div className="absolute top-10 left-[10%] w-4 h-4 rounded-full bg-emerald-400/25 blur-xs animate-float-slow" />
+        <div className="absolute top-40 right-[15%] w-6 h-6 rounded-full bg-lime-400/25 blur-xs animate-float-delay" />
+        <div className="absolute bottom-20 left-[20%] w-3 h-3 rounded-full bg-teal-400/25 blur-xs animate-float-slow" />
+        <motion.div
+          animate={{ x: [-20, 20, -20], opacity: [0.15, 0.3, 0.15] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -bottom-24 left-1/4 w-[500px] h-[180px] bg-emerald-500/15 blur-3xl rounded-full"
+        />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -61,7 +66,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateToExplore })
               className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]"
             >
               Know Your Waste. <br />
-              <span className="text-emerald-400 bg-gradient-to-r from-emerald-300 via-emerald-400 to-lime-300 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-emerald-300 via-lime-300 to-teal-300 bg-clip-text text-transparent animate-gradient-text inline-block">
                 Sort It Right.
               </span>
             </motion.h1>
@@ -87,10 +92,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateToExplore })
                 whileHover={{ y: -3, scale: 1.02, boxShadow: "0 10px 25px -5px rgba(16, 185, 129, 0.4)" }}
                 whileTap={{ scale: 0.97 }}
                 href="#search"
-                className="group bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
+                className="group relative overflow-hidden bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-xl text-sm transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
               >
-                Check Your Waste{' '}
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform duration-200" />
+                <span className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-shimmer pointer-events-none" />
+                <span className="relative z-10">Check Your Waste</span>{' '}
+                <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1.5 transition-transform duration-200" />
               </motion.a>
 
               <motion.a
@@ -123,10 +129,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateToExplore })
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
             <motion.div
+              animate={{ y: [0, -7, 0] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="max-w-md w-full relative p-[1.5px] rounded-[25px] overflow-hidden"
+            >
+              {/* Animated Rotating Conic Glow Border */}
+              <div className="absolute -inset-[60%] bg-[conic-gradient(from_0deg,transparent_0deg,rgba(52,211,153,0.65)_90deg,transparent_180deg,rgba(163,230,53,0.55)_270deg,transparent_360deg)] animate-spin-slow pointer-events-none" />
+            <motion.div
               onClick={handleCardClick}
               whileHover={{ y: -4, scale: 1.015, borderColor: 'rgba(52, 211, 153, 0.7)' }}
               whileTap={{ scale: 0.99 }}
-              className="bg-[#0b2413]/90 backdrop-blur-xl border border-emerald-800/60 rounded-3xl p-6 sm:p-7 shadow-[0_0_35px_rgba(74,222,128,0.15)] hover:shadow-[0_0_40px_rgba(74,222,128,0.25)] transition-all max-w-md w-full relative overflow-hidden cursor-pointer group"
+              className="bg-[#0b2413]/95 border border-emerald-800/60 rounded-3xl p-6 sm:p-7 shadow-[0_0_35px_rgba(74,222,128,0.18)] hover:shadow-[0_0_45px_rgba(74,222,128,0.3)] transition-all w-full relative overflow-hidden cursor-pointer group z-10"
             >
               
               {/* Subtle accent glow */}
@@ -153,6 +166,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateToExplore })
               <div className="space-y-3">
                 
                 <motion.div
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.4, duration: 0.35 }}
                   whileHover={{ x: 4, backgroundColor: 'rgba(6, 40, 18, 0.9)' }}
                   onClick={(e) => handleStreamClick(e, 'Wet')}
                   className="flex items-center justify-between p-3 rounded-xl bg-emerald-950/70 border border-emerald-700/60 hover:border-emerald-400/80 transition-colors cursor-pointer group/stream"
@@ -173,6 +189,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateToExplore })
                 </motion.div>
 
                 <motion.div
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.47, duration: 0.35 }}
                   whileHover={{ x: 4, backgroundColor: 'rgba(10, 30, 60, 0.9)' }}
                   onClick={(e) => handleStreamClick(e, 'Dry')}
                   className="flex items-center justify-between p-3 rounded-xl bg-blue-950/70 border border-blue-700/60 hover:border-blue-400/80 transition-colors cursor-pointer group/stream"
@@ -193,6 +212,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateToExplore })
                 </motion.div>
 
                 <motion.div
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.54, duration: 0.35 }}
                   whileHover={{ x: 4, backgroundColor: 'rgba(6, 45, 45, 0.9)' }}
                   onClick={(e) => handleStreamClick(e, 'Recyclable')}
                   className="flex items-center justify-between p-3 rounded-xl bg-teal-950/70 border border-teal-700/60 hover:border-teal-400/80 transition-colors cursor-pointer group/stream"
@@ -213,6 +235,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateToExplore })
                 </motion.div>
 
                 <motion.div
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.61, duration: 0.35 }}
                   whileHover={{ x: 4, backgroundColor: 'rgba(45, 30, 10, 0.9)' }}
                   onClick={(e) => handleStreamClick(e, 'E-Waste')}
                   className="flex items-center justify-between p-3 rounded-xl bg-amber-950/70 border border-amber-700/60 hover:border-amber-400/80 transition-colors cursor-pointer group/stream"
@@ -233,6 +258,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateToExplore })
                 </motion.div>
 
                 <motion.div
+                  initial={{ opacity: 0, x: 16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.68, duration: 0.35 }}
                   whileHover={{ x: 4, backgroundColor: 'rgba(45, 10, 20, 0.9)' }}
                   onClick={(e) => handleStreamClick(e, 'Hazardous')}
                   className="flex items-center justify-between p-3 rounded-xl bg-rose-950/70 border border-rose-700/60 hover:border-rose-400/80 transition-colors cursor-pointer group/stream"
@@ -253,6 +281,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigateToExplore })
                 </motion.div>
 
               </div>
+            </motion.div>
             </motion.div>
           </motion.div>
 

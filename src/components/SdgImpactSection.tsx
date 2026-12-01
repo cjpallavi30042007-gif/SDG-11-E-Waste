@@ -9,7 +9,7 @@ interface SdgImpactSectionProps {
 export const SdgImpactSection: React.FC<SdgImpactSectionProps> = ({ onNavigateToExplore }) => {
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 relative z-10">
-      <div className="bg-[#0b2413]/90 backdrop-blur-xl border border-emerald-800/60 rounded-3xl p-8 sm:p-10 shadow-lg relative overflow-hidden">
+      <div className="bg-[#0b2413]/95 border border-emerald-800/60 rounded-3xl p-8 sm:p-10 shadow-lg relative overflow-hidden">
         
         {/* Header with UN SDG 11 Badge */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
@@ -36,24 +36,35 @@ export const SdgImpactSection: React.FC<SdgImpactSectionProps> = ({ onNavigateTo
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
             
             {/* Step 1: HOUSEHOLD */}
-            <div className="bg-[#0b2413] border border-emerald-800/60 rounded-2xl p-4 text-center shadow-sm">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.35, delay: 0.05 }}
+              whileHover={{ y: -3 }}
+              className="bg-[#0b2413] border border-emerald-800/60 rounded-2xl p-4 text-center shadow-sm"
+            >
               <div className="w-10 h-10 rounded-xl bg-emerald-950 text-emerald-300 flex items-center justify-center mx-auto mb-2.5 border border-emerald-700/60">
                 <Home className="w-5 h-5 text-emerald-400" />
               </div>
               <span className="text-xs font-bold text-white tracking-wider block">HOUSEHOLD</span>
               <span className="text-[11px] text-slate-300 block mt-0.5">Source Generation</span>
-            </div>
+            </motion.div>
 
             {/* Arrow 1 */}
-            <div className="hidden md:flex justify-center text-emerald-500/70">
+            <div className="hidden md:flex justify-center text-emerald-400/80 animate-pipeline-arrow">
               <ArrowRight className="w-6 h-6 stroke-[1.5]" />
             </div>
-            <div className="flex md:hidden justify-center text-emerald-500/70">
+            <div className="flex md:hidden justify-center text-emerald-400/80 animate-bounce">
               <ArrowDown className="w-5 h-5 stroke-[1.5]" />
             </div>
 
             {/* Step 2: CORRECT SEGREGATION */}
             <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.35, delay: 0.12 }}
               whileHover={{ y: -4, scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => onNavigateToExplore?.()}
@@ -71,38 +82,52 @@ export const SdgImpactSection: React.FC<SdgImpactSectionProps> = ({ onNavigateTo
             </motion.div>
 
             {/* Arrow 2 */}
-            <div className="hidden md:flex justify-center text-emerald-500/70">
+            <div className="hidden md:flex justify-center text-emerald-400/80 animate-pipeline-arrow" style={{ animationDelay: '0.4s' }}>
               <ArrowRight className="w-6 h-6 stroke-[1.5]" />
             </div>
-            <div className="flex md:hidden justify-center text-emerald-500/70">
+            <div className="flex md:hidden justify-center text-emerald-400/80 animate-bounce">
               <ArrowDown className="w-5 h-5 stroke-[1.5]" />
             </div>
 
             {/* Step 3: BETTER WASTE PROCESSING */}
-            <div className="bg-[#0b2413] border border-emerald-800/60 rounded-2xl p-4 text-center shadow-sm">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.35, delay: 0.19 }}
+              whileHover={{ y: -3 }}
+              className="bg-[#0b2413] border border-emerald-800/60 rounded-2xl p-4 text-center shadow-sm"
+            >
               <div className="w-10 h-10 rounded-xl bg-blue-950 text-blue-300 flex items-center justify-center mx-auto mb-2.5 border border-blue-700/60">
                 <Sparkles className="w-5 h-5 text-blue-400" />
               </div>
               <span className="text-xs font-bold text-white tracking-wider block">BETTER WASTE PROCESSING</span>
               <span className="text-[11px] text-slate-300 block mt-0.5">Stream Recovery</span>
-            </div>
+            </motion.div>
 
             {/* Arrow 3 */}
-            <div className="hidden md:flex justify-center text-emerald-500/70">
+            <div className="hidden md:flex justify-center text-emerald-400/80 animate-pipeline-arrow" style={{ animationDelay: '0.8s' }}>
               <ArrowRight className="w-6 h-6 stroke-[1.5]" />
             </div>
-            <div className="flex md:hidden justify-center text-emerald-500/70">
+            <div className="flex md:hidden justify-center text-emerald-400/80 animate-bounce">
               <ArrowDown className="w-5 h-5 stroke-[1.5]" />
             </div>
 
             {/* Step 4: CLEANER COMMUNITIES */}
-            <div className="bg-[#0b2413] border border-emerald-500/80 rounded-2xl p-4 text-center shadow-sm">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.35, delay: 0.26 }}
+              whileHover={{ y: -3 }}
+              className="bg-[#0b2413] border border-emerald-500/80 rounded-2xl p-4 text-center shadow-sm"
+            >
               <div className="w-10 h-10 rounded-xl bg-emerald-900 text-emerald-200 flex items-center justify-center mx-auto mb-2.5 border border-emerald-600">
                 <Building2 className="w-5 h-5 text-emerald-300" />
               </div>
               <span className="text-xs font-bold text-white tracking-wider block">CLEANER COMMUNITIES</span>
               <span className="text-[11px] text-emerald-400 font-semibold block mt-0.5">SDG 11 Goal</span>
-            </div>
+            </motion.div>
 
           </div>
         </div>
@@ -110,7 +135,7 @@ export const SdgImpactSection: React.FC<SdgImpactSectionProps> = ({ onNavigateTo
         {/* 4 Core Pillars of Impact */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           
-          <div className="flex items-start gap-3 p-4 rounded-2xl bg-[#07190c] border border-emerald-800/50">
+          <motion.div whileHover={{ y: -3 }} className="flex items-start gap-3 p-4 rounded-2xl bg-[#07190c] border border-emerald-800/50 hover:border-emerald-600/70 transition-colors">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
             <div>
               <h4 className="text-xs font-bold text-white mb-1">Improve Material Recovery</h4>
@@ -118,9 +143,9 @@ export const SdgImpactSection: React.FC<SdgImpactSectionProps> = ({ onNavigateTo
                 Helps municipal facilities extract reusable resources cleanly from dry waste streams.
               </p>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="flex items-start gap-3 p-4 rounded-2xl bg-[#07190c] border border-emerald-800/50">
+          <motion.div whileHover={{ y: -3 }} className="flex items-start gap-3 p-4 rounded-2xl bg-[#07190c] border border-emerald-800/50 hover:border-emerald-600/70 transition-colors">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
             <div>
               <h4 className="text-xs font-bold text-white mb-1">Reduce Contamination</h4>
@@ -128,9 +153,9 @@ export const SdgImpactSection: React.FC<SdgImpactSectionProps> = ({ onNavigateTo
                 Prevents wet food waste from spoiling recyclable paper, glass, and plastic materials.
               </p>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="flex items-start gap-3 p-4 rounded-2xl bg-[#07190c] border border-emerald-800/50">
+          <motion.div whileHover={{ y: -3 }} className="flex items-start gap-3 p-4 rounded-2xl bg-[#07190c] border border-emerald-800/50 hover:border-emerald-600/70 transition-colors">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
             <div>
               <h4 className="text-xs font-bold text-white mb-1">Cleaner Waste Handling</h4>
@@ -138,9 +163,9 @@ export const SdgImpactSection: React.FC<SdgImpactSectionProps> = ({ onNavigateTo
                 Supports safer, more dignified working conditions for sanitation collection staff.
               </p>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="flex items-start gap-3 p-4 rounded-2xl bg-[#07190c] border border-emerald-800/50">
+          <motion.div whileHover={{ y: -3 }} className="flex items-start gap-3 p-4 rounded-2xl bg-[#07190c] border border-emerald-800/50 hover:border-emerald-600/70 transition-colors">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
             <div>
               <h4 className="text-xs font-bold text-white mb-1">Responsible Disposal</h4>
@@ -148,7 +173,7 @@ export const SdgImpactSection: React.FC<SdgImpactSectionProps> = ({ onNavigateTo
                 Encourages citizen mindfulness regarding household consumption and waste habits.
               </p>
             </div>
-          </div>
+          </motion.div>
 
         </div>
 

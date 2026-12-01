@@ -9,7 +9,7 @@ interface WhySegregateProps {
 export const WhySegregate: React.FC<WhySegregateProps> = ({ onNavigateToExplore }) => {
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 relative z-10">
-      <div className="bg-[#0b2413]/90 backdrop-blur-xl border border-emerald-800/60 text-white rounded-3xl p-8 sm:p-12 shadow-lg relative overflow-hidden">
+      <div className="bg-[#0b2413]/95 border border-emerald-800/60 text-white rounded-3xl p-8 sm:p-12 shadow-lg relative overflow-hidden">
         
         {/* Subtle background glow effect */}
         <div className="absolute -right-20 -top-20 w-80 h-80 bg-lime-500/10 rounded-full blur-3xl pointer-events-none"></div>

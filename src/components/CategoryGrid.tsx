@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Apple, Package, Recycle, Cpu, AlertTriangle, Layers, ChevronDown, Search, ArrowRight } from 'lucide-react';
 import { wasteData, WasteItem, WasteCategory } from '../data/wasteData';
+import { AnimatedCounter } from './AnimatedCounter';
 
 export interface CategoryInfo {
   id: WasteCategory;
@@ -165,10 +166,12 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({ onSelectItem, onSele
               viewport={{ once: true, margin: "-30px" }}
               transition={{ duration: 0.4, delay: idx * 0.08 }}
               whileHover={{ y: -6, scale: 1.02 }}
-              className={`bg-[#0b2413]/90 backdrop-blur-md border ${
+              className={`bg-[#0b2413]/95 border ${
                 isExpanded ? 'ring-2 ring-emerald-400 border-emerald-400' : cat.borderColor
-              } rounded-2xl p-5 shadow-lg hover:shadow-xl hover:border-emerald-500/80 transition-all text-left flex flex-col justify-between group cursor-pointer`}
+              } rounded-2xl p-5 shadow-lg hover:shadow-[0_12px_30px_-8px_rgba(16,185,129,0.28)] hover:border-emerald-500/80 transition-all text-left flex flex-col justify-between group cursor-pointer relative overflow-hidden`}
             >
+              {/* Hover Gloss Sweep */}
+              <div className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-emerald-300/10 to-transparent" />
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <motion.div
@@ -186,7 +189,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({ onSelectItem, onSele
                 {/* Big Dynamic Count */}
                 <div className="mb-2">
                   <span className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight block">
-                    {itemCount}
+                    <AnimatedCounter value={itemCount} />
                   </span>
                   <span className="text-sm font-bold text-emerald-300 block">
                     {cat.name}
@@ -201,7 +204,10 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({ onSelectItem, onSele
               {/* View / Hide Items Button */}
               <button
                 type="button"
-                onClick={() => handleToggleCategory(cat.id)}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleToggleCategory(cat.id);
+                }}
                 className={`w-full pt-3 border-t border-emerald-900/60 flex items-center justify-between text-xs font-semibold ${
                   isExpanded ? 'text-emerald-400' : 'text-slate-200 group-hover:text-emerald-300'
                 } transition-colors cursor-pointer`}
@@ -224,7 +230,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({ onSelectItem, onSele
             animate={{ opacity: 1, height: "auto", y: 0 }}
             exit={{ opacity: 0, height: 0, y: -10 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="bg-[#0b2413]/95 backdrop-blur-xl border border-emerald-800/80 rounded-2xl p-6 shadow-2xl overflow-hidden"
+            className="bg-[#0b2413]/95 border border-emerald-800/80 rounded-2xl p-6 shadow-2xl overflow-hidden"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-emerald-900/60">
               <div>
